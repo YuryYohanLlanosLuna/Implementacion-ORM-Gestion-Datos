@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+            background-color: #0f172a;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #f1f5f9;
+            margin: 0;
+            padding: 40px;
+            background-color: #0f172a;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+        header {
+            text-align: center;
+            border-bottom: 2px solid #1e293b;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 {
+            font-size: 28pt;
+            margin: 0;
+            color: #3b82f6;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            font-size: 10pt;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: 10px;
+        }
+        .section {
+            background: #1e293b;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #334155;
+        }
+        h2 {
+            font-size: 14pt;
+            color: #60a5fa;
+            margin-top: 0;
+            border-left: 4px solid #3b82f6;
+            padding-left: 10px;
+            text-transform: uppercase;
+        }
+        .grid {
+            display: table;
+            width: 100%;
+            border-spacing: 10px;
+        }
+        .col {
+            display: table-cell;
+            background: rgba(255,255,255,0.03);
+            padding: 15px;
+            border-radius: 10px;
+            width: 33%;
+            vertical-align: top;
+        }
+        .col h3 {
+            font-size: 11pt;
+            margin-top: 0;
+            color: #f8fafc;
+        }
+        .col p {
+            font-size: 9pt;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+        .tech-list {
+            list-style: none;
+            padding: 0;
+            font-size: 10pt;
+        }
+        .tech-list li {
+            margin-bottom: 5px;
+            color: #cbd5e1;
+        }
+        .tech-list li b { color: #3b82f6; }
+        
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+        }
+        .authors-grid {
+            display: table;
+            width: 100%;
+            border-spacing: 5px;
+        }
+        .author-card {
+            display: table-cell;
+            background: #161e2d;
+            padding: 10px;
+            text-align: center;
+            border-radius: 8px;
+            border: 1px solid #1e293b;
+        }
+        .author-name { font-weight: bold; font-size: 9pt; display: block; }
+        .author-sub { font-size: 8pt; color: #64748b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Implementación de ORM y Gestión de Datos</h1>
+            <div class="subtitle">Diseño de Software • Evaluación Semana 8</div>
+        </header>
+
+        <div class="section">
+            <h2>Objetivo y Mapeo ORM</h2>
+            <p style="font-size: 10pt; color: #cbd5e1;">Desarrollar una aplicación WinForms mediante Entity Framework para las bases de datos Northwind y Pubs. Se prioriza la limpieza de clases y la definición de <b>Navigation Properties</b>.</p>
+            <ul class="tech-list">
+                <li><b>Arquitectura:</b> Capas DAL, BLL y UI (Separación de responsabilidades).</li>
+                <li><b>Interfaz:</b> Visualización obligatoria en componentes <b>DataGridView</b>.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Distribución de Consultas (20 Total)</h2>
+            <div class="grid">
+                <div class="col">
+                    <h3>Básicas (8)</h3>
+                    <p>Operaciones CRUD simples y filtrado básico (ej. Listar clientes, búsqueda por ID).</p>
+                </div>
+                <div class="col" style="border-top: 2px solid #7c3aed;">
+                    <h3>Intermedias (6)</h3>
+                    <p>Uso de JOINs, agregaciones simples y ordenamientos (ej. Ventas por cliente).</p>
+                </div>
+                <div class="col" style="border-top: 2px solid #10b981;">
+                    <h3>Avanzadas (6)</h3>
+                    <p>Subconsultas, Group By, tipos anónimos y lógica condicional compleja en LINQ.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div style="text-align: center; font-size: 8pt; color: #475569; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 2px;">Cuerpo de Ingeniería / Autores</div>
+            <div class="authors-grid">
+                <div class="author-card">
+                    <span class="author-name">Baca Medina</span>
+                    <span class="author-sub">Jerson Alejandro</span>
+                </div>
+                <div class="author-card">
+                    <span class="author-name">Bonifacio Ruiz</span>
+                    <span class="author-sub">Marco Antonio</span>
+                </div>
+                <div class="author-card">
+                    <span class="author-name">Cahuana Mendoza</span>
+                    <span class="author-sub">Bryan Alexander</span>
+                </div>
+                <div class="author-card">
+                    <span class="author-name">Llanos Luna</span>
+                    <span class="author-sub">Yury Yohan</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
