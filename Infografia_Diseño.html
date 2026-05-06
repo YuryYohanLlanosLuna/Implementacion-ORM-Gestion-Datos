@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Infografía: Ecosistema ORM & LINQ - Semana 8</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        
+        :root {
+            --bg-dark: #020617;
+            --card-dark: #0f172a;
+            --accent: #38bdf8;
+            --secondary: #818cf8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: var(--bg-dark); 
+            color: #f1f5f9;
+            scroll-behavior: smooth;
+        }
+
+        .glass-card { 
+            background: rgba(15, 23, 42, 0.8); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .code-block {
+            font-family: 'Fira Code', monospace;
+            background: #000000;
+            border-radius: 8px;
+            padding: 1rem;
+            font-size: 0.75rem;
+            color: #9cdcfe;
+        }
+
+        .section-title {
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: white;
+        }
+    </style>
+</head>
+<body class="p-4 lg:p-12">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header Dinámico -->
+        <header class="text-center mb-16 relative">
+            <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-64 h-64 bg-blue-500/10 blur-[100px] rounded-full"></div>
+            <h1 class="text-5xl lg:text-7xl section-title mb-6 tracking-tighter">INFOGRAFÍA TÉCNICA MAESTRA</h1>
+            <p class="text-xl text-slate-400 font-light max-w-2xl mx-auto">
+                Guía integral de implementación de <span class="text-white font-semibold">Entity Framework Core</span> para la gestión de persistencia políglota y lógica de negocio avanzada.
+            </p>
+            
+            <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                <div class="glass-card p-4 rounded-2xl flex items-center justify-center gap-3">
+                    <span class="text-2xl">⚡</span>
+                    <div class="text-left"><p class="text-[10px] text-slate-500 uppercase">Motor</p><p class="text-xs font-bold">.NET 8.0 / EF Core</p></div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl flex items-center justify-center gap-3">
+                    <span class="text-2xl">📊</span>
+                    <div class="text-left"><p class="text-[10px] text-slate-500 uppercase">Dataset</p><p class="text-xs font-bold">Northwind & Pubs</p></div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl flex items-center justify-center gap-3">
+                    <span class="text-2xl">🏗️</span>
+                    <div class="text-left"><p class="text-[10px] text-slate-500 uppercase">Patrón</p><p class="text-xs font-bold">N-Layer Architecture</p></div>
+                </div>
+                <div class="glass-card p-4 rounded-2xl flex items-center justify-center gap-3">
+                    <span class="text-2xl">🔍</span>
+                    <div class="text-left"><p class="text-[10px] text-slate-500 uppercase">Query</p><p class="text-xs font-bold">LINQ Expressions</p></div>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- SECCIÓN IZQUIERDA: ARQUITECTURA Y PROCESO (4 COL) -->
+            <div class="lg:col-span-4 space-y-8">
+                <section class="glass-card p-8 rounded-[2rem]">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <span class="step-number">01</span> Arquitectura de Software
+                    </h2>
+                    <div class="space-y-6">
+                        <div class="border-l-2 border-accent pl-4">
+                            <h3 class="text-accent font-bold text-sm uppercase mb-1">Capa de Presentación (UI)</h3>
+                            <p class="text-xs text-slate-400">WinForms & DataBinding. Encargada de la captura de eventos y visualización tabular en <b>DataGridView</b>.</p>
+                        </div>
+                        <div class="border-l-2 border-secondary pl-4">
+                            <h3 class="text-secondary font-bold text-sm uppercase mb-1">Capa de Negocio (BLL)</h3>
+                            <p class="text-xs text-slate-400">Servicios y lógica de consultas. Aquí se ejecutan las transformaciones <b>LINQ</b> y reglas de validación.</p>
+                        </div>
+                        <div class="border-l-2 border-white/20 pl-4">
+                            <h3 class="text-slate-200 font-bold text-sm uppercase mb-1">Capa de Datos (DAL)</h3>
+                            <p class="text-xs text-slate-400">DbContext, Fluent API y Repositorios. Gestiona la conexión física y el mapeo de entidades relacionales.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="glass-card p-8 rounded-[2rem] bg-gradient-to-br from-blue-500/5 to-transparent">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <span class="step-number">02</span> El Ciclo de Vida del ORM
+                    </h2>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="text-blue-400 mt-1">●</div>
+                            <div>
+                                <p class="text-xs font-bold">Mapeo de Entidades</p>
+                                <p class="text-[10px] text-slate-500">Transformación de Tablas SQL a Clases POCO con Navigation Properties.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="text-purple-400 mt-1">●</div>
+                            <div>
+                                <p class="text-xs font-bold">Change Tracking</p>
+                                <p class="text-[10px] text-slate-500">EF monitorea cambios en los objetos para generar el SQL óptimo automáticamente.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="text-emerald-400 mt-1">●</div>
+                            <div>
+                                <p class="text-xs font-bold">Unit of Work</p>
+                                <p class="text-[10px] text-slate-500">Garantiza que todas las operaciones en un contexto se guarden como una única transacción.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- SECCIÓN CENTRAL: CONSULTAS Y MODELADO (8 COL) -->
+            <div class="lg:col-span-8 space-y-8">
+                
+                <!-- DASHBOARD DE CONSULTAS -->
+                <section class="glass-card p-8 rounded-[2.5rem] border-t-4 border-accent">
+                    <div class="flex justify-between items-center mb-10">
+                        <h2 class="text-3xl font-bold">Desglose de Consultas Técnicas</h2>
+                        <span class="text-xs font-mono bg-accent/10 text-accent px-4 py-1 rounded-full border border-accent/20">Total: 20 Consultas</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="p-6 bg-slate-900/50 rounded-3xl border border-white/5">
+                            <div class="text-success text-3xl mb-4">●</div>
+                            <h3 class="font-bold text-lg mb-2">Nivel: Básico</h3>
+                            <p class="text-xs text-slate-400 mb-4 italic">"Recuperación atómica de datos"</p>
+                            <ul class="text-[10px] space-y-2 text-slate-500">
+                                <li class="flex gap-2"><span>✔</span> Filtrado simple con .Where()</li>
+                                <li class="flex gap-2"><span>✔</span> Búsqueda por PK (.Find)</li>
+                                <li class="flex gap-2"><span>✔</span> Listados maestros completos</li>
+                            </ul>
+                            <div class="mt-4 code-block">var c = db.Clients.ToList();</div>
+                        </div>
+
+                        <div class="p-6 bg-slate-900/50 rounded-3xl border border-white/5">
+                            <div class="text-warning text-3xl mb-4">●</div>
+                            <h3 class="font-bold text-lg mb-2">Nivel: Intermedio</h3>
+                            <p class="text-xs text-slate-400 mb-4 italic">"Relaciones y Agregaciones"</p>
+                            <ul class="text-[10px] space-y-2 text-slate-500">
+                                <li class="flex gap-2"><span>✔</span> Inner Joins con Navigation Props</li>
+                                <li class="flex gap-2"><span>✔</span> Ordenamiento (.OrderBy)</li>
+                                <li class="flex gap-2"><span>✔</span> Agregación (Count, Sum)</li>
+                            </ul>
+                            <div class="mt-4 code-block">.Include(x => x.Orders)</div>
+                        </div>
+
+                        <div class="p-6 bg-slate-900/50 rounded-3xl border border-white/5">
+                            <div class="text-danger text-3xl mb-4">●</div>
+                            <h3 class="font-bold text-lg mb-2">Nivel: Avanzado</h3>
+                            <p class="text-xs text-slate-400 mb-4 italic">"Proyecciones y Optimización"</p>
+                            <ul class="text-[10px] space-y-2 text-slate-500">
+                                <li class="flex gap-2"><span>✔</span> Tipos Anónimos (select new)</li>
+                                <li class="flex gap-2"><span>✔</span> GroupBy Multinivel</li>
+                                <li class="flex gap-2"><span>✔</span> Consultas con .AsNoTracking()</li>
+                            </ul>
+                            <div class="mt-4 code-block">select new { Id = x.Id }</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- COMPARATIVA DE BASES DE DATOS -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="glass-card p-8 rounded-[2rem]">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center text-blue-400 font-bold">NW</div>
+                            <h3 class="text-xl font-bold">Northwind Case Study</h3>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-6">
+                            Implementación enfocada en la gestión de <b>Supply Chain</b>. El desafío principal radicó en la tabla <span class="italic font-semibold">Order Details</span>, la cual actúa como pivote para el cálculo de KPIs de ventas anuales y descuentos aplicados.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 text-[10px]">
+                            <div class="bg-white/5 p-2 rounded">Entidades: Orders, Details</div>
+                            <div class="bg-white/5 p-2 rounded">Foco: Business Intelligence</div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-8 rounded-[2rem]">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center text-purple-400 font-bold">PB</div>
+                            <h3 class="text-xl font-bold">Pubs Case Study</h3>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-6">
+                            Modelado de la industria editorial. Se gestionó la relación <b>Muchos a Muchos (M:N)</b> entre Autores y Títulos. Se utilizó Fluent API para mapear llaves compuestas no convencionales en la tabla intermedia.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 text-[10px]">
+                            <div class="bg-white/5 p-2 rounded">Entidades: Authors, Titles</div>
+                            <div class="bg-white/5 p-2 rounded">Foco: Relaciones M:N</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BUENAS PRÁCTICAS Y OPTIMIZACIÓN -->
+                <section class="glass-card p-8 rounded-[2rem] border-l-4 border-success">
+                    <h2 class="text-2xl font-bold mb-6">Buenas Prácticas de Implementación</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="space-y-2">
+                            <p class="text-xs font-bold text-success uppercase">Eager Loading</p>
+                            <p class="text-[10px] text-slate-500">Uso de .Include() para evitar el problema de N+1 consultas en relaciones.</p>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-xs font-bold text-success uppercase">AsNoTracking</p>
+                            <p class="text-[10px] text-slate-500">Mejora el rendimiento en un 25% para consultas de solo lectura en la UI.</p>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-xs font-bold text-success uppercase">DTO / Anonimous</p>
+                            <p class="text-[10px] text-slate-500">Nunca enviar entidades crudas a la UI. Proyectar solo los campos necesarios.</p>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-xs font-bold text-success uppercase">Error Handling</p>
+                            <p class="text-[10px] text-slate-500">Manejo centralizado de excepciones de base de datos y logs de conexión.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Panel de Autores Mejorado -->
+        <footer class="mt-16 pt-12 border-t border-white/10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 w-full md:w-auto">
+                    <div class="glass-card px-6 py-4 rounded-2xl text-center">
+                        <p class="text-[9px] text-slate-500 uppercase tracking-widest mb-1">Cuerpo Técnico</p>
+                        <p class="text-xs font-bold">Baca Medina</p>
+                    </div>
+                    <div class="glass-card px-6 py-4 rounded-2xl text-center">
+                        <p class="text-[9px] text-slate-500 uppercase tracking-widest mb-1">Cuerpo Técnico</p>
+                        <p class="text-xs font-bold">Bonifacio Ruiz</p>
+                    </div>
+                    <div class="glass-card px-6 py-4 rounded-2xl text-center">
+                        <p class="text-[9px] text-slate-500 uppercase tracking-widest mb-1">Cuerpo Técnico</p>
+                        <p class="text-xs font-bold">Cahuana Mendoza</p>
+                    </div>
+                    <div class="glass-card px-6 py-4 rounded-2xl text-center">
+                        <p class="text-[9px] text-slate-500 uppercase tracking-widest mb-1">Cuerpo Técnico</p>
+                        <p class="text-xs font-bold">Llanos Luna</p>
+                    </div>
+                </div>
+                
+                <div class="text-right">
+                    <p class="text-sm font-bold gradient-text section-title">U. Continental - 2026</p>
+                    <p class="text-[10px] text-slate-500 italic">Evaluación de Diseño de Software | NRC 12345</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
